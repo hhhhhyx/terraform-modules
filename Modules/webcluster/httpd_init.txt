@@ -1,0 +1,9 @@
+runcmd:
+ - echo "Hello World from host $(hostname) - ${var.env_name}." > index.html
+ - sudo nohup busybox httpd -f -p 80 &
+ - sleep 10
+
+ runcmd:
+ - echo '<h3> Hello World from host ${var.db_endpoint}. </h3> <p> <h3> Hello World from host ${var.env_name}. </h3>' > index.html
+ - sudo nohup busybox httpd -f -p ${var.http_port} &
+ - sleep 10
